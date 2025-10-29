@@ -1,0 +1,77 @@
+.banner {
+  background: rgb(250, 134, 134);
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px; 
+}
+
+
+.logo-container {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: rgb(0, 0, 0);
+  box-shadow: 0 0 20px white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+
+.logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation: aparecer 3s ease-in-out forwards;
+}
+
+
+/* Efecto de inicio y rotación del logo.*/
+@keyframes aparecer {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotateY(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotateY(180deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(360deg);
+  }
+}
+
+/* Efecto cuando el cursor pasa */
+.logo-container:hover {
+  background-color: #f0f0f0;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+  transform: rotateY(20deg) scale(1.1);
+  transition: all 0.8s ease;
+}
+
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+.logo-container {
+  animation: flotar 3s ease-in-out infinite;
+}
+/*Prefijos -webkit- y -moz- para compatibilidad con Safari y Firefox*/
+.logo-container, .logo {
+  -webkit-transform-style: preserve-3d;
+  -moz-transform-style: preserve-3d;
+  -webkit-animation: flotar 3s ease-in-out infinite;
+  -moz-animation: flotar 3s ease-in-out infinite;
+}
+
